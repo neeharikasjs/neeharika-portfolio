@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neeharika Suman Sundi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1225;
+  --cream: #fdf8f2;
+  --blush: #f0e4f7;
+  --plum: #6b3fa0;
+  --plum-light: #9b6fd4;
+  --plum-pale: #c9a8ef;
+  --rose: #e8759a;
+  --gold: #c9a84c;
+  --sage: #7aab8f;
+  --sky: #7bacd4;
+  --warm-white: #fefaf6;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--plum);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease, background 0.2s;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--plum-pale);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  transform: translate(-50%, -50%);
+}
+body:hover .cursor { opacity: 1; }
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+}
+.nav-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(253,248,242,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(107,63,160,0.08);
+}
+.nav-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--plum);
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.3px;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  position: relative;
+  z-index: 1;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #7a6585;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--plum-light);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--plum); }
+.nav-links a:hover::after { width: 100%; }
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: none;
+  background: none;
+  border: none;
+  position: relative;
+  z-index: 1;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--plum);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--cream);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--plum);
+  text-decoration: none;
+  font-style: italic;
+  transition: color 0.2s;
+}
+.mobile-nav a:hover { color: var(--rose); }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 8%;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--warm-white);
+}
+
+.hero-bg-shape {
+  position: absolute;
+  right: -200px; top: -150px;
+  width: 700px; height: 700px;
+  border-radius: 50% 30% 60% 40%;
+  background: linear-gradient(135deg, #eddcff 0%, #fce4f0 60%, #e4f0fb 100%);
+  animation: morphBlob 12s ease-in-out infinite;
+  z-index: 0;
+}
+@keyframes morphBlob {
+  0%, 100% { border-radius: 50% 30% 60% 40%; transform: rotate(0deg) scale(1); }
+  33% { border-radius: 35% 65% 40% 60%; transform: rotate(4deg) scale(1.04); }
+  66% { border-radius: 60% 40% 55% 45%; transform: rotate(-3deg) scale(0.97); }
+}
+
+.hero-text { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  font-weight: 500;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--plum-light);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.07;
+  color: var(--ink);
+  letter-spacing: -1.5px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--plum);
+}
+.hero h1 .underline-wave {
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .underline-wave::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0; right: 0;
+  height: 3px;
+  background: var(--rose);
+  border-radius: 2px;
+  transform: skewX(-8deg);
+}
+
+.hero-desc {
+  margin-top: 28px;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #5a5165;
+  max-width: 460px;
+  border-left: 2px solid rgba(107,63,160,0.15);
+padding-left: 18px;
+  font-weight: 300;
+}
+.hero-quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  color: var(--plum-pale);
+  line-height: 0.5;
+  display: block;
+  margin-top: 30px;
+}
+.hero-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #7a5ea8;
+  margin-top: 8px;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  padding: 14px 32px;
+  background: var(--plum);
+  color: white;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 50px;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 32px rgba(107,63,160,0.3);
+}
+.hero-cta:hover {
+  background: #5a3080;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(107,63,160,0.4);
+}
+.hero-cta svg { width: 16px; height: 16px; }
+
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 360px;
+  height: 440px;
+}
+.photo-frame-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 60% 40% 50% 50% / 50% 50% 40% 60%;
+  background: linear-gradient(135deg, var(--blush), #ddc8f8);
+  animation: morphPhoto 10s ease-in-out infinite;
+}
+@keyframes morphPhoto {
+  0%,100% { border-radius: 60% 40% 50% 50% / 50% 50% 40% 60%; }
+  50% { border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%; }
+}
+.photo-frame img {
+  position: absolute;
+  inset: 16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 32px);
+  object-fit: cover;
+  border-radius: 55% 45% 48% 52% / 48% 52% 42% 58%;
+  animation: morphPhoto 10s ease-in-out infinite;
+  background: linear-gradient(135deg, #e2ccff, #f5d6ef);
+}
+.photo-tag {
+  position: absolute;
+  bottom: 20px;
+  right: -20px;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(107,63,160,0.12);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--plum);
+  white-space: nowrap;
+  border: 1px solid rgba(107,63,160,0.1);
+}
+.photo-tag strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+.photo-tag-2 {
+  position: absolute;
+  top: 30px;
+  left: -30px;
+  background: var(--plum);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(107,63,160,0.3);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--plum-pale);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+.scroll-hint svg { width: 18px; height: 18px; }
+
+/* ============ SECTION SYSTEM ============ */
+.prezi-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* REVEAL ANIMATION */
+.reveal { opacity: 0; transform: translateY(60px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+.reveal-scale { opacity: 0; transform: scale(0.88); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-scale.revealed { opacity: 1; transform: scale(1); }
+
+/* SECTION LABEL */
+.s-label {
+  font-size: 0.65rem;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.s-label::before {
+  content: '';
+  width: 36px; height: 1.5px;
+  background: var(--plum-pale);
+}
+
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+.s-title em { font-style: italic; color: var(--plum); }
+
+/* ============ ABOUT ============ */
+.about-section {
+  background: var(--cream);
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+.about-big-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: rgba(107,63,160,0.07);
+  pointer-events: none;
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: -3px;
+  white-space: nowrap;
+}
+.about-body p {
+  font-size: 1rem;
+  line-height: 2;
+  color: #4e4560;
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+.about-body p:last-child { margin-bottom: 0; }
+.pullquote-big {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--plum);
+  border-left: 3px solid var(--rose);
+  padding-left: 24px;
+  margin: 32px 0;
+}
+
+/* ============ WHY EDUCATION ============ */
+.why-section {
+  background: var(--plum);
+  color: white;
+}
+.why-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  width: 100%;
+  align-items: center;
+}
+.why-section .s-label { color: var(--plum-pale); }
+.why-section .s-label::before { background: rgba(255,255,255,0.3); }
+.why-section .s-title { color: white; }
+.why-section .s-title em { color: var(--plum-pale); }
+.why-body p {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+.why-quote-card {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+}
+.why-quote-card .ql {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  line-height: 0.7;
+  color: rgba(255,255,255,0.2);
+}
+.why-quote-card p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.95);
+  margin-top: 14px;
+}
+.why-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 32px;
+}
+.why-dot-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.why-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* ============ EDUCATION ============ */
+.edu-section {
+  background: var(--warm-white);
+}
+.edu-layout { width: 100%; }
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 52px;
+}
+.edu-card {
+  background: white;
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid rgba(107,63,160,0.08);
+  box-shadow: 0 4px 24px rgba(107,63,160,0.05);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.edu-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(107,63,160,0.12); }
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, var(--plum), var(--rose));
+}
+.edu-card.primary::before { background: linear-gradient(to right, var(--plum), var(--plum-light)); }
+.edu-year {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  background: var(--blush);
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.edu-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.edu-card .institution {
+  font-size: 0.84rem;
+  color: var(--plum-light);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.edu-card p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #5a5268;
+  font-weight: 300;
+}
+.edu-card.small { grid-column: span 1; }
+.edu-small-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ============ EXPERIENCE ============ */
+.exp-section {
+  background: #f5eeff;
+}
+.exp-layout { width: 100%; }
+.exp-list {
+  margin-top: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.exp-list::before {
+  content: '';
+  position: absolute;
+  left: 109px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(107,63,160,0.12);
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(107,63,160,0.1);
+  align-items: start;
+  transition: background 0.3s;
+  cursor: default;
+  border-radius: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.exp-item:hover { background: rgba(255,255,255,0.7); }
+.exp-meta {}
+.exp-period {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  margin-bottom: 6px;
+}
+.exp-where {
+  font-size: 0.82rem;
+  color: #8a7aa0;
+}
+.exp-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.exp-content p {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: #5a5268;
+  font-weight: 300;
+}
+.exp-tag {
+  display: inline-block;
+  background: white;
+  border: 1px solid rgba(107,63,160,0.15);
+  color: var(--plum);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-top: 14px;
+}
+
+/* ============ SKILLS ============ */
+.skills-section {
+  background: var(--ink);
+  color: white;
+}
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 80px;
+  width: 100%;
+  align-items: center;
+}
+.skills-section .s-label { color: rgba(201,168,239,0.8); }
+.skills-section .s-label::before { background: rgba(201,168,239,0.4); }
+.skills-section .s-title { color: white; }
+.skills-section .s-title em { color: var(--plum-pale); }
+.skills-section > .prezi-section > p { color: rgba(255,255,255,0.65); font-weight: 300; margin-top: 20px; line-height: 1.9; }
+
+.skills-orbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.orb {
+  padding: 14px 24px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid;
+  transition: transform 0.25s, background 0.25s;
+  cursor: default;
+}
+.orb:hover { transform: scale(1.06) translateY(-2px); }
+.orb-purple { background: rgba(107,63,160,0.4); border-color: rgba(155,111,212,0.4); color: var(--plum-pale); }
+.orb-rose { background: rgba(232,117,154,0.2); border-color: rgba(232,117,154,0.35); color: #f0a0bc; }
+.orb-sky { background: rgba(123,172,212,0.2); border-color: rgba(123,172,212,0.35); color: #a8cceb; }
+.orb-sage { background: rgba(122,171,143,0.2); border-color: rgba(122,171,143,0.35); color: #a8ccb8; }
+.orb-gold { background: rgba(201,168,76,0.2); border-color: rgba(201,168,76,0.35); color: #d4bc6a; }
+
+.cert-section {
+  margin-top: 52px;
+}
+.cert-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cert-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 22px 26px;
+  transition: background 0.3s, transform 0.3s;
+}
+.cert-row:hover { background: rgba(255,255,255,0.09); transform: translateX(6px); }
+.cert-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(107,63,160,0.5);
+  line-height: 1;
+  min-width: 40px;
+}
+.cert-info h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 3px;
+}
+.cert-info span {
+  font-size: 0.76rem;
+  color: rgba(201,168,239,0.7);
+  font-weight: 400;
+}
+
+/* ============ ENGAGEMENTS ============ */
+.eng-section { background: var(--cream); }
+.eng-layout { width: 100%; }
+.eng-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+.eng-card {
+  background: white;
+  border-radius: 22px;
+  padding: 34px 30px;
+  border: 1px solid rgba(107,63,160,0.07);
+  box-shadow: 0 4px 20px rgba(107,63,160,0.04);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.eng-card:hover { transform: translateY(-8px) rotate(-0.5deg); box-shadow: 0 18px 44px rgba(107,63,160,0.12); }
+.eng-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(107,63,160,0.05);
+  line-height: 1;
+  position: absolute;
+  top: 10px; right: 16px;
+}
+.eng-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  position: relative;
+}
+.eng-card .eng-org {
+  font-size: 0.76rem;
+  color: var(--plum-light);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  position: relative;
+}
+.eng-card p {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: #5a5268;
+  position: relative;
+  font-weight: 300;
+}
+.exploring-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 60px;
+  margin-bottom: 24px;
+}
+.exploring-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.explore-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--blush);
+  border: 1px solid rgba(107,63,160,0.12);
+  border-radius: 50px;
+  padding: 14px 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--plum);
+  transition: background 0.25s, transform 0.25s;
+}
+.explore-pill:hover { background: #ddc8f7; transform: translateY(-2px); }
+.explore-pill-icon { font-size: 1.2rem; }
+
+/* ============ DISSERTATION ============ */
+.diss-section {
+  background: linear-gradient(160deg, #fdf3ff 0%, #fff5f8 50%, #f0f7ff 100%);
+}
+.diss-layout { width: 100%; }
+.diss-card {
+  margin-top: 52px;
+  background: white;
+  border-radius: 32px;
+  padding: 56px 60px;
+  box-shadow: 0 20px 60px rgba(107,63,160,0.09);
+  border: 1px solid rgba(107,63,160,0.07);
+  position: relative;
+  overflow: hidden;
+}
+.diss-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 5px;
+  background: linear-gradient(to right, var(--plum), var(--rose), var(--sky));
+}
+.diss-tag {
+  display: inline-block;
+  background: var(--plum);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.diss-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+.diss-title em { font-style: italic; color: var(--plum); }
+.diss-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.diss-pill {
+  background: var(--blush);
+  color: var(--plum);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(107,63,160,0.1);
+}
+.diss-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.diss-body p {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: #4e4560;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.diss-quote {
+  background: linear-gradient(135deg, var(--blush), #fce4f2);
+  border-radius: 20px;
+  padding: 32px 30px;
+}
+.diss-quote .ql {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: var(--plum-pale);
+  line-height: 0.7;
+}
+.diss-quote p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--plum);
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+/* ============ FIELD NOTES ============ */
+.notes-section { background: var(--warm-white); }
+.notes-layout { width: 100%; }
+.notes-intro {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #5a5268;
+  max-width: 600px;
+  margin-top: 20px;
+  font-weight: 300;
+}
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 52px;
+}
+.note-card {
+  background: white;
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 8px 30px rgba(107,63,160,0.06);
+  border: 1px solid rgba(107,63,160,0.07);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.note-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(107,63,160,0.1); }
+.note-card:nth-child(2) { transform: rotate(0.8deg); }
+.note-card:nth-child(2):hover { transform: rotate(0.8deg) translateY(-5px); }
+.note-card:nth-child(4) { transform: rotate(-0.5deg); }
+.note-card:nth-child(4):hover { transform: rotate(-0.5deg) translateY(-5px); }
+.note-pin {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  position: absolute;
+  top: 18px; left: 50%;
+  transform: translateX(-50%);
+}
+.note-pin.purple { background: var(--plum-pale); }
+.note-pin.rose { background: var(--rose); }
+.note-pin.sky { background: var(--sky); }
+.note-pin.sage { background: var(--sage); }
+.note-label {
+  font-size: 0.65rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  font-weight: 600;
+  margin-top: 22px;
+  margin-bottom: 14px;
+}
+.note-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.note-context {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #7a7090;
+  font-weight: 300;
+}
+/* ============ REFLECTIONS ============ */
+.reflections-section {
+  background: linear-gradient(
+    135deg,
+    #fffafc 0%,
+    #fdf6ff 50%,
+    #f7f2ff 100%
+  );
+}
+
+.reflections-layout {
+  width: 100%;
+}
+
+.reflection-cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+
+.reflection-card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid rgba(107,63,160,0.08);
+  box-shadow: 0 10px 32px rgba(107,63,160,0.06);
+  transition: transform 0.35s ease;
+}
+
+.reflection-card:hover {
+  transform: translateY(-6px);
+}
+
+.reflection-tag {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.reflection-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+/* ============ VALUES ============ */
+.values-section { background: #fdf3ff; }
+.values-layout { width: 100%; }
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+.value-card {
+  background: white;
+  border-radius: 24px;
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(107,63,160,0.06);
+  border: 1px solid rgba(107,63,160,0.07);
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.value-card:hover { transform: translateY(-8px); box-shadow: 0 16px 44px rgba(107,63,160,0.12); }
+.value-icon-wrap {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  font-size: 1.8rem;
+}
+.vi-purple { background: linear-gradient(135deg, #ddc8f8, #f3eaff); }
+.vi-rose { background: linear-gradient(135deg, #f7c0d4, #fde8f0); }
+.vi-sky { background: linear-gradient(135deg, #b8d8f2, #e4f1fb); }
+.value-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.value-card p {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: #5a5268;
+  font-weight: 300;
+}
+
+/* ============ GOALS ============ */
+.goals-section {
+  background: linear-gradient(
+    135deg,
+    #f7f0ff 0%,
+    #fff9fc 100%
+  );
+}
+.goals-layout { width: 100%; }
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 52px;
+}
+.goal-card {
+  background: white;
+  border-radius: 24px;
+  padding: 38px;
+  box-shadow: 0 6px 24px rgba(107,63,160,0.06);
+  border: 1px solid rgba(107,63,160,0.07);
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.goal-card:hover { transform: translateY(-6px) translateX(4px); box-shadow: 0 14px 40px rgba(107,63,160,0.1); }
+.goal-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--blush);
+  line-height: 1;
+  min-width: 60px;
+  padding-top: 4px;
+}
+.goal-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.goal-body p {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: #5a5268;
+  font-weight: 300;
+}
+
+/* ============ CONTACT ============ */
+.contact-section {
+  background: var(--plum);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+}
+.contact-blob-1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  top: -150px; left: -150px;
+}
+.contact-blob-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(232,117,154,0.12);
+  bottom: -100px; right: -100px;
+}
+.contact-inner { position: relative; z-index: 1; }
+.contact-label {
+  font-size: 0.68rem;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--plum-pale);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.contact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+.contact-title em { font-style: italic; color: var(--plum-pale); }
+.contact-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 460px;
+  line-height: 1.9;
+  margin: 0 auto 40px;
+  font-weight: 300;
+}
+.contact-email {
+  display: inline-block;
+  padding: 18px 42px;
+  background: white;
+  color: var(--plum);
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.contact-email:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+.contact-meta {
+  margin-top: 28px;
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.5px;
+}
+.contact-meta span { margin: 0 8px; }
+
+/* FOOTER */
+footer {
+  background: #130c1e;
+  padding: 28px 8%;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+footer p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.5px;
+}
+footer a {
+  color: var(--plum-pale);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--plum), var(--rose));
+  z-index: 2000;
+  transition: width 0.1s;
+}
+/* ============ ANNOTATION ============ */
+.annotation {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--plum-light);
+  opacity: 0.75;
+  margin-top: 12px;
+  letter-spacing: 0.3px;
+}
+/* MOBILE */
+@media (max-width: 900px) {
+  .exp-list::before {
+  display: none;
+}
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+  .hero-visual { margin-top: 40px; }
+  .hero-eyebrow { justify-content: center; }
+  .hero-desc { margin: 20px auto; }
+  .hero-quote { margin: 14px auto; }
+  .hero-cta { margin: 24px auto 0; }
+  .photo-frame { width: 280px; height: 340px; }
+  .about-layout { grid-template-columns: 1fr; gap: 40px; }
+  .why-layout { grid-template-columns: 1fr; gap: 40px; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-small-pair { grid-template-columns: 1fr; }
+  .diss-body { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 8px; }
+  .skills-layout { grid-template-columns: 1fr; gap: 40px; }
+  .eng-grid { grid-template-columns: 1fr; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .goals-grid { grid-template-columns: 1fr; }
+  .diss-card { padding: 32px 28px; }
+  .prezi-section { padding: 80px 6%; }
+  .hero { padding: 80px 6% 60px; }
+}
+@media (max-width: 600px) {
+
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .cursor,
+  .cursor-ring {
+    display: none;
+  }
+
+  .hero {
+    padding: 90px 7% 70px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    line-height: 1.05;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    padding-left: 14px;
+  }
+
+  .hero-quote {
+    font-size: 1rem;
+  }
+
+  .photo-frame {
+    width: 220px;
+    height: 270px;
+  }
+
+  .photo-tag,
+  .photo-tag-2 {
+    display: none;
+  }
+
+  .prezi-section {
+    padding: 75px 7%;
+    min-height: auto;
+  }
+
+  .s-title {
+    font-size: 2.3rem;
+    line-height: 1.15;
+  }
+
+  .pullquote-big {
+    font-size: 1.2rem;
+    padding-left: 18px;
+  }
+
+  .edu-card,
+  .eng-card,
+  .note-card,
+  .value-card,
+  .goal-card,
+  .diss-card {
+    padding: 28px 24px;
+    border-radius: 20px;
+  }
+
+  .exp-item {
+    padding: 28px 12px;
+  }
+
+  .exp-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .skills-orbs {
+    gap: 10px;
+  }
+
+  .orb {
+    font-size: 0.78rem;
+    padding: 12px 18px;
+  }
+
+  .diss-title {
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+
+  .diss-card p {
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .goals-grid,
+  .values-grid,
+  .notes-grid,
+  .eng-grid,
+  .edu-grid,
+  .reflection-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .goal-card {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .goal-num {
+    font-size: 2.5rem;
+  }
+
+  .contact-title {
+    font-size: 3rem;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-bg"></div>
+  <span class="nav-name">Neeharika</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Education</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#dissertation">Dissertation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#why" onclick="closeMenu()">Why Education</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#dissertation" onclick="closeMenu()">Dissertation</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-text">
+    <p class="hero-eyebrow">Educator · Researcher · Storyteller</p>
+    <h1>
+      Neeharika<br>
+      <em>Suman</em><br>
+      <span class="underline-wave">Sundi</span>
+    </h1>
+    <p class="hero-desc">An educator who loves telling stories visually — curious at heart, and drawn to learning that feels one's own.</p>
+    <span class="hero-quote-mark">"</span>
+    <p class="hero-quote">Education becomes meaningful when people can see themselves within it.</p>
+    <p class="annotation">
+— a thought I keep returning to
+</p>
+    <a href="#about" class="hero-cta">
+      Explore my work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="photo-frame">
+      <div class="photo-frame-bg"></div>
+      <img src="IMG_20260311_225248_1.jpg" alt="Neeharika Suman Sundi"
+        onerror="this.style.background='linear-gradient(135deg,#ddc8f7,#f5d6ef)';this.removeAttribute('src');">
+      <div class="photo-tag-2">M.A. · TISS Mumbai</div>
+      <div class="photo-tag">
+        <strong>From Jamshedpur</strong>
+        Ho community · Educator
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="prezi-section about-section" id="about">
+  <div class="about-layout">
+    <div class="reveal-left">
+      <p class="s-label">Who I am</p>
+      <h2 class="s-title">My<br><em>Story</em></h2>
+      <div class="pullquote-big">"I am drawn to education that is participatory, inclusive, and rooted in real lives."</div>
+    </div>
+    <div class="about-body reveal-right">
+      <p>My name is Neeharika Suman Sundi, and I am from Jamshedpur, currently pursuing a master's at TISS Mumbai.</p>
+      <p>Born and brought up in Jamshedpur, I always found myself immersed with students while tutoring in my neighbourhood — four years of learning how each learner is unique. While assisting in writing lyrics for a folk-indie band, I understood the importance of representation and channeling one's voice.</p>
+      <p>I came to TISS with hope and resilience, pursuing an M.A. in Education, later specialising in Education, Development, and Policy. I also assisted in a Montessori classroom — guiding a four-year-old's curiosity — and maintained a band's digital presence, learning how deeply storytelling shapes communication.</p>
+      <p>Reflecting on my dissertation journey — writing about the educational aspirations of Ho youth — my path into education was not a simple, direct one. This shapes how I see education: voluntary, inclusive, rooted in reality.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY EDUCATION -->
+<section class="prezi-section why-section" id="why">
+  <div class="why-layout">
+    <div class="reveal-left">
+      <p class="s-label">Why this field</p>
+      <h2 class="s-title">Why<br><em>Education?</em></h2>
+      <div class="why-dots">
+        <div class="why-dot-item reveal">
+          <div class="why-dot"></div>
+          <p class="why-body" style="color:rgba(255,255,255,0.82);font-size:0.95rem;line-height:1.85;">Education is deeply connected to identity, participation, language, and representation.</p>
+        </div>
+        <div class="why-dot-item reveal">
+          <div class="why-dot"></div>
+          <p class="why-body" style="color:rgba(255,255,255,0.82);font-size:0.95rem;line-height:1.85;">Being from a tribal community shaped how I look at whose stories are heard and centred.</p>
+        </div>
+        <div class="why-dot-item reveal">
+          <div class="why-dot"></div>
+          <p class="why-body" style="color:rgba(255,255,255,0.82);font-size:0.95rem;line-height:1.85;">I see education not as fixed or authoritative, but as something living — shaped by conversations and culture.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="why-quote-card">
+        <div class="ql">"</div>
+        <p>I am interested in education not only as a system, but as a deeply human experience.</p>
+      </div>
+      <div style="margin-top:24px;" class="why-body">
+        <p>For me, education was never just about classrooms or examinations. It was always about people — the way they learn, express, hesitate, question, and slowly begin to see themselves within knowledge.</p>
+        <p>My experiences with tutoring, working with children, observing classrooms, and engaging with communities gradually changed the way I understood learning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="prezi-section edu-section" id="education">
+  <div class="edu-layout">
+    <div class="reveal">
+      <p class="s-label">Academic journey</p>
+      <h2 class="s-title">My <em>Education</em></h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card primary reveal" style="transition-delay:0.1s">
+        <div class="edu-year">Expected May 2026</div>
+        <h3>M.A. in Education</h3>
+        <div class="institution">Tata Institute of Social Sciences, Mumbai</div>
+        <p>Specialisation in Education, Development and Policy. My dissertation explores how Ho youth understand education and construct their aspirational trajectories — and how mainstream schooling intersects with their sense of identity and belonging.</p>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.2s">
+        <div class="edu-year">2022</div>
+        <h3>B.A. in English (Honours)</h3>
+        <div class="institution">Jamshedpur Women's College</div>
+        <p>Literature sharpened the way I think and present my thoughts. My interest in writing led me to this path, and it shaped how I communicate and engage with ideas.</p>
+      </div>
+    </div>
+    <div class="edu-small-pair" style="margin-top:24px;">
+      <div class="edu-card reveal" style="transition-delay:0.3s;padding:26px 30px;">
+        <div class="edu-year">2019</div>
+        <h3>Class XII — ISC</h3>
+        <div class="institution">Sacred Heart Convent School, Jamshedpur</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.4s;padding:26px 30px;">
+        <div class="edu-year">2017</div>
+        <h3>Class X — ICSE</h3>
+        <div class="institution">DAV Public School, Jamshedpur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="prezi-section exp-section" id="experience">
+  <div class="exp-layout">
+    <div class="reveal">
+      <p class="s-label">Where I have worked</p>
+      <h2 class="s-title">Work <em>Experience</em></h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item reveal" style="transition-delay:0.1s">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2024</div>
+          <div class="exp-where">Language and Learning Foundation · New Delhi</div>
+        </div>
+        <div class="exp-content">
+          <h3>Student Intern</h3>
+          <p>Associated with the academic team to understand the process of designing workbooks grounded in a child's home language. Seeing how educational materials are built, tested, and improved — iteratively, collaboratively — was something I hadn't expected to find so absorbing.</p>
+          <span class="exp-tag">Educational Material Design</span>
+        </div>
+      </div>
+      <div class="exp-item reveal" style="transition-delay:0.15s">
+        <div class="exp-meta">
+          <div class="exp-period">Jun–Sep 2024</div>
+          <div class="exp-where">Carol Mary Nursery · Jamshedpur</div>
+        </div>
+        <div class="exp-content">
+          <h3>Montessori Assistant Teacher</h3>
+          <p>Three months of following a four-year-old's lead rather than my own. It taught me more about communication — and about patience — than I expected. The best teaching often looks like listening.</p>
+          <span class="exp-tag">Early Childhood · Montessori</span>
+        </div>
+      </div>
+      <div class="exp-item reveal" style="transition-delay:0.2s">
+        <div class="exp-meta">
+          <div class="exp-period">2020–2024</div>
+          <div class="exp-where">Atript (Folk-Indie Band) · Jamshedpur</div>
+        </div>
+        <div class="exp-content">
+          <h3>Web Content Writer</h3>
+          <p>Managed digital content, storytelling, and audience engagement for the band's online presence. Co-wrote lyrics and supported content planning and communication initiatives.</p>
+          <span class="exp-tag">Storytelling · Digital Content</span>
+        </div>
+      </div>
+      <div class="exp-item reveal" style="transition-delay:0.25s">
+        <div class="exp-meta">
+          <div class="exp-period">2020–2024</div>
+          <div class="exp-where">Jamshedpur · Personal Capacity</div>
+        </div>
+        <div class="exp-content">
+          <h3>Tutor</h3>
+          <p>Academic support to neighbourhood students up to Grade 10. Four years of sitting across from learners who each needed something slightly different — and figuring out what that was.</p>
+          <span class="exp-tag">Teaching · Mentorship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="prezi-section skills-section" id="skills">
+  <div class="skills-layout" style="width:100%">
+    <div class="reveal-left">
+      <p class="s-label">What I bring</p>
+      <h2 class="s-title" style="color:white">Skills &amp;<br><em>Certifications</em></h2>
+      <p style="color:rgba(255,255,255,0.6);margin-top:20px;line-height:1.9;font-size:0.95rem;font-weight:300;">My skills sit at the intersection of education and communication — participatory facilitation, educational research, and content design.</p>
+      <div class="cert-section">
+        <div class="cert-strip">
+          <div class="cert-row reveal" style="transition-delay:0.1s">
+            <div class="cert-num">01</div>
+            <div class="cert-info">
+              <h4>Participatory Training Methodology</h4>
+              <span>Tata Institute of Social Sciences · 2025</span>
+            </div>
+          </div>
+          <div class="cert-row reveal" style="transition-delay:0.2s">
+            <div class="cert-num">02</div>
+            <div class="cert-info">
+              <h4>Meet Canva's Visual Suite</h4>
+              <span>Canva · Nov 2025</span>
+            </div>
+          </div>
+          <div class="cert-row reveal" style="transition-delay:0.3s">
+            <div class="cert-num">03</div>
+            <div class="cert-info">
+              <h4>Freelance Content Writing</h4>
+              <span>MyCaptain · Dec 2020</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="skills-orbs">
+        <span class="orb orb-purple">Educational Research</span>
+        <span class="orb orb-rose">Content Writing &amp; Storytelling</span>
+        <span class="orb orb-sky">Visual Communication</span>
+        <span class="orb orb-sage">Digital Content Creation</span>
+        <span class="orb orb-purple">Participatory Facilitation</span>
+        <span class="orb orb-gold">Educational Media Design</span>
+        <span class="orb orb-rose">Audience Engagement</span>
+        <span class="orb orb-sky">Canva &amp; Microsoft Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENTS -->
+<section class="prezi-section eng-section" id="engagements">
+  <div class="eng-layout">
+    <div class="reveal">
+      <p class="s-label">Beyond the classroom</p>
+      <h2 class="s-title">Community <em>Engagements</em></h2>
+    </div>
+    <div class="eng-grid">
+      <div class="eng-card reveal" style="transition-delay:0.1s">
+        <div class="eng-num">01</div>
+        <h3>Placement Committee Member</h3>
+        <div class="eng-org">CETE, SoE, TISS · Sep 2024 – Apr 2026</div>
+        <p>Designed creative content and led social media outreach to enhance visibility and engagement for placement committee initiatives.</p>
+      </div>
+      <div class="eng-card reveal" style="transition-delay:0.2s">
+        <div class="eng-num">02</div>
+        <h3>Design Team Member</h3>
+        <div class="eng-org">Sifar, Department Fest, TISS · Mar 2025</div>
+        <p>Visualised posters and collaborated on digital content and decision-making for the department festival.</p>
+      </div>
+      <div class="eng-card reveal" style="transition-delay:0.3s">
+        <div class="eng-num">03</div>
+        <h3>Youth Committee Secretary</h3>
+        <div class="eng-org">ICYM, JHAAN · Sep 2024 – Jul 2025</div>
+        <p>Coordinated youth events in the deanery of Jamshedpur, managing leadership programs, schedules, and communication.</p>
+      </div>
+    </div>
+    <div class="exploring-title reveal">Currently Exploring</div>
+    <div class="exploring-row reveal">
+      <div class="explore-pill"><span class="explore-pill-icon">📚</span> Tribal Education &amp; Policy</div>
+      <div class="explore-pill"><span class="explore-pill-icon">🎙️</span> Oral Histories &amp; Voice</div>
+      <div class="explore-pill"><span class="explore-pill-icon">🎨</span> Educational Media Design</div>
+     <div class="explore-pill">
+  <span class="explore-pill-icon">🌍</span>
+  Language Learning · Spanish
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISSERTATION -->
+<section class="prezi-section diss-section" id="dissertation">
+  <div class="diss-layout">
+    <div class="reveal">
+      <p class="s-label">My research</p>
+      <h2 class="s-title">Dissertation</h2>
+    </div>
+    <div class="diss-card reveal">
+      <div class="diss-tag">M.A. Dissertation · TISS Mumbai · 2026</div>
+    <p class="diss-title">
+Educational Aspirations of Ho Youth in Jharkhand
+</p>
+      <div class="diss-pills">
+        <span class="diss-pill">Tribal Education</span>
+        <span class="diss-pill">Ho Community</span>
+        <span class="diss-pill">Jharkhand</span>
+        <span class="diss-pill">Youth Aspirations</span>
+        <span class="diss-pill">Qualitative Research</span>
+        <span class="diss-pill">Education Policy</span>
+      </div>
+      <p style="font-size:0.95rem;line-height:2;color:#4e4560;font-weight:300;margin-top:28px;">This dissertation grew out of a question I couldn't stop sitting with: what does education mean to young people whose community's ways of knowing have rarely been centred in any curriculum they've ever sat through?</p>
+      <p style="font-size:0.95rem;line-height:2;color:#4e4560;font-weight:300;margin-top:16px;">The Ho are one of the major tribal communities of Jharkhand — and I belong to this community. That proximity is both a responsibility and a lens. The research explores how Ho youth understand education, how they build aspirational trajectories, and how mainstream schooling intersects with — and sometimes works against — their sense of identity and belonging.</p>
+      <p style="font-size:0.95rem;line-height:2;color:#4e4560;font-weight:300;margin-top:16px;">Through conversations, observations, and careful listening, the study asks not just what young people want from education, but what education has asked of them, and at what cost.</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--plum);margin-top:28px;padding-left:20px;border-left:3px solid var(--rose);line-height:1.7;">Education becomes aspirational when it allows people to see a future that still includes who they already are.</p>
+    </div>
+  </div>
+</section>
+<!-- REFLECTIONS -->
+<section class="prezi-section reflections-section" id="reflections">
+  <div class="reflections-layout">
+    <div class="reveal">
+      <p class="s-label">What stays with me</p>
+      <h2 class="s-title">Currently <em>Thinking About</em></h2>
+    </div>
+
+    <div class="reflection-cards">
+      <div class="reflection-card reveal" style="transition-delay:0.1s">
+        <p class="reflection-tag">CLASSROOMS</p>
+        <p class="reflection-text">
+          “The quietest students often communicate the most through hesitation.”
+        </p>
+      </div>
+
+      <div class="reflection-card reveal" style="transition-delay:0.2s">
+        <p class="reflection-tag">COMMUNITY</p>
+        <p class="reflection-text">
+          “Representation changes how people relate to learning.”
+        </p>
+      </div>
+
+      <div class="reflection-card reveal" style="transition-delay:0.3s">
+        <p class="reflection-tag">LEARNING</p>
+        <p class="reflection-text">
+          “Education becomes gentler when curiosity is not treated as disruption.”
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VALUES -->
+<section class="prezi-section values-section" id="values">
+  <div class="values-layout">
+    <div class="reveal">
+      <p class="s-label">What guides me</p>
+      <h2 class="s-title">Core <em>Values</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal" style="transition-delay:0.1s">
+        <div class="value-icon-wrap vi-purple">🤝</div>
+        <h3>Participation</h3>
+        <p>Learning becomes meaningful when people actively shape it — not just receive it. I try to bring that into everything I design or facilitate.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:0.2s">
+        <div class="value-icon-wrap vi-rose">🌿</div>
+        <h3>Representation</h3>
+        <p>Stories, identities, and lived experiences deserve visibility in educational spaces — especially those that have historically been left out.</p>
+      </div>
+      <div class="value-card reveal" style="transition-delay:0.3s">
+        <div class="value-icon-wrap vi-sky">✨</div>
+        <h3>Accessibility</h3>
+        <p>Complex ideas should be reachable. I want to create things — resources, content, conversations — that feel approachable to anyone who encounters them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="prezi-section goals-section" id="goals">
+  <div class="goals-layout">
+    <div class="reveal">
+      <p class="s-label">Where I am headed</p>
+      <h2 class="s-title">Goals &amp; <em>Aspirations</em></h2>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card reveal" style="transition-delay:0.1s">
+        <div class="goal-num">01</div>
+        <div class="goal-body">
+          <h3>Policy Meets Ground</h3>
+          <p>I want to work in spaces where educational policy is tested against lived reality — where the distance between what is written and what is experienced can actually be addressed.</p>
+        </div>
+      </div>
+      <div class="goal-card reveal" style="transition-delay:0.2s">
+        <div class="goal-num">02</div>
+        <div class="goal-body">
+          <h3>With Vulnerable Communities</h3>
+          <p>Belonging to a tribal community myself, I want to work with and for communities whose relationship with education is complicated — not assumed to be straightforward.</p>
+        </div>
+      </div>
+      <div class="goal-card reveal" style="transition-delay:0.3s">
+        <div class="goal-num">03</div>
+        <div class="goal-body">
+          <h3>Keep Creating</h3>
+          <p>Educational media, visual storytelling, poems — I want to keep making things that present complex ideas in ways that feel accessible to anyone, not just those already inside the conversation.</p>
+        </div>
+      </div>
+      <div class="goal-card reveal" style="transition-delay:0.4s">
+        <div class="goal-num">04</div>
+        <div class="goal-body">
+          <h3>Amplify Unheard Voices</h3>
+          <p>The Ho youth I spoke with had so much to say about their aspirations. I want to spend my career creating more spaces where those kinds of voices are heard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-blob-1"></div>
+  <div class="contact-blob-2"></div>
+  <div class="contact-inner reveal">
+    <p class="contact-label">Say hello</p>
+    <h2 class="contact-title">Let's <em>connect</em></h2>
+    <p class="contact-sub">Thank you for visiting my portfolio. I'd love to hear from you.</p>
+    <a href="mailto:neeharikasundi11@gmail.com" class="contact-email">neeharikasundi11@gmail.com</a>
+    <div style="margin-top:22px;">
+  <a href="linkedin.com/in/neeharika-sundi-0213811b1/" target="_blank"
+     style="
+     color:white;
+     text-decoration:none;
+     font-size:0.9rem;
+     letter-spacing:0.5px;
+     border-bottom:1px solid rgba(255,255,255,0.3);
+     padding-bottom:2px;
+     ">
+     LinkedIn Profile →
+  </a>
+</div>
+    <p class="contact-meta">
+      Based in Mumbai <span>·</span> From Jamshedpur <span>·</span> Ho community
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Neeharika Suman Sundi</p>
+  <p>Designed with reflection, curiosity, and care.</p>
+  <p><a href="mailto:neeharikasundi11@gmail.com">neeharikasundi11@gmail.com</a></p>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button, .orb, .edu-card, .exp-item, .note-card, .value-card, .goal-card, .eng-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cursor.style.background = 'var(--rose)';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+    cursorRing.style.opacity = '0.5';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursor.style.background = 'var(--plum)';
+    cursorRing.style.width = '36px';
+    cursorRing.style.height = '36px';
+    cursorRing.style.opacity = '1';
+  });
+});
+
+// PROGRESS BAR
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = pct + '%';
+});
+
+// REVEAL ON SCROLL
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+}
+
+// STAGGER HERO TEXT
+document.querySelectorAll('.hero-text > *').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = `opacity 0.8s ease ${i * 0.12}s, transform 0.8s ease ${i * 0.12}s`;
+  setTimeout(() => {
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  }, 100 + i * 120);
+});
+document.querySelectorAll('.hero-visual > *').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.9)';
+  el.style.transition = `opacity 1s ease ${0.4 + i * 0.1}s, transform 1s ease ${0.4 + i * 0.1}s`;
+  setTimeout(() => {
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+  }, 200);
+});
+</script>
+</body>
+</html>
